@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | CampusFlow AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="admin-dashboard.html" class="logo"><span class="logo-icon">🎓</span><span>CampusFlow <span class="ai-badge">AI</span></span></a>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav" id="sidebarNav"></nav>
+  <div class="sidebar-footer">
+    <div class="user-mini">
+      <div class="avatar" id="sideAvatar">A</div>
+      <div class="user-info"><span class="user-name" id="sideName">Admin</span><span class="user-level"><span class="role-badge role-admin">Admin</span></span></div>
+    </div>
+  </div>
+</aside>
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      <h1 class="page-title">Admin Dashboard</h1>
+    </div>
+    <div class="topbar-right">
+      <!-- notif + profile dropdown + sign out injected by app.js -->
+    </div>
+  </header>
+  <div class="content-area">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Total Students</div><div class="stat-value">2,840</div><div class="stat-change up">↑ 120 this semester</div></div>
+      <div class="stat-card success"><div class="stat-label">Faculty Members</div><div class="stat-value">186</div><div class="stat-change">Active</div></div>
+      <div class="stat-card warning"><div class="stat-label">Open Placement Drives</div><div class="stat-value">8</div><div class="stat-change">This month</div></div>
+      <div class="stat-card info"><div class="stat-label">System Health</div><div class="stat-value">98%</div><div class="stat-change up">All services up</div></div>
+    </div>
+
+    <div class="grid-2 mb-6">
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">User Management</h2></div>
+        <div class="card-body">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <input class="form-input" style="max-width:200px;" placeholder="Search users...">
+            <select class="form-select" style="max-width:140px;"><option>All Roles</option><option>Student</option><option>Faculty</option><option>Admin</option></select>
+            <button class="btn btn-primary btn-sm">Add User</button>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Name</th><th>Role</th><th>Dept / Year</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Priya Sharma</td><td><span class="role-badge role-student">Student</span></td><td>CSE · 3rd</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-secondary">Edit</button></td></tr>
+                <tr><td>Dr. Anita Mehta</td><td><span class="role-badge role-faculty">Faculty</span></td><td>CSE</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-secondary">Edit</button></td></tr>
+                <tr><td>Rahul Verma</td><td><span class="role-badge role-student">Student</span></td><td>ECE · 2nd</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-secondary">Edit</button></td></tr>
+                <tr><td>Prof. Suresh Rao</td><td><span class="role-badge role-faculty">Faculty</span></td><td>ME</td><td><span class="badge badge-warning">Leave</span></td><td><button class="btn btn-sm btn-secondary">Edit</button></td></tr>
+                <tr><td>System Admin</td><td><span class="role-badge role-admin">Admin</span></td><td>—</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-secondary">Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Quick Actions</h2></div>
+        <div class="card-body">
+          <div class="admin-grid">
+            <button class="btn btn-secondary" style="padding:1.25rem;flex-direction:column;height:auto;" onclick="CampusFlow.showToast('Opening user import...','info')">📥 Import Users</button>
+            <button class="btn btn-secondary" style="padding:1.25rem;flex-direction:column;height:auto;" onclick="CampusFlow.showToast('Generating semester report...','info')">📊 Reports</button>
+            <button class="btn btn-secondary" style="padding:1.25rem;flex-direction:column;height:auto;" onclick="CampusFlow.showToast('Placement drive created','success')">💼 New Drive</button>
+            <button class="btn btn-secondary" style="padding:1.25rem;flex-direction:column;height:auto;" onclick="CampusFlow.showToast('System settings opened','info')">⚙️ Settings</button>
+          </div>
+          <div class="mt-4">
+            <h3 class="mb-2" style="font-size:1rem;">System Announcement</h3>
+            <textarea class="form-textarea" id="sysAnn" placeholder="Broadcast to all users..."></textarea>
+            <button class="btn btn-primary mt-2" id="sysAnnBtn">Broadcast</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Platform Analytics (Demo)</h2></div>
+      <div class="card-body">
+        <div class="grid-3">
+          <div class="text-center"><div class="stat-value" style="font-size:1.75rem;">12.4k</div><div class="text-muted">Notes downloaded this month</div></div>
+          <div class="text-center"><div class="stat-value" style="font-size:1.75rem;">856</div><div class="text-muted">Applications submitted</div></div>
+          <div class="text-center"><div class="stat-value" style="font-size:1.75rem;">94%</div><div class="text-muted">Avg feature adoption</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal"><button class="modal-close" id="modalClose">×</button><div class="modal-body" id="modalBody"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('sysAnnBtn')?.addEventListener('click', () => {
+    const t = document.getElementById('sysAnn')?.value;
+    if(t) CampusFlow.showToast('Broadcast sent to all users','success');
+    else CampusFlow.showToast('Please enter a message','warning');
+  });
+});
+</script>
+</body>
+</html>

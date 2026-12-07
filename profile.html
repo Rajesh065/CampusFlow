@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | CampusFlow AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="index.html" class="logo"><span class="logo-icon">🎓</span><span>CampusFlow <span class="ai-badge">AI</span></span></a>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav"></nav>
+  <div class="sidebar-footer">
+    <div class="user-mini">
+      <div class="avatar" id="sideAvatar">U</div>
+      <div class="user-info"><span class="user-name" id="sideName">User</span><span class="user-level">CampusFlow</span></div>
+    </div>
+  </div>
+</aside>
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      <h1 class="page-title">My Profile</h1>
+    </div>
+    <div class="topbar-right">
+      <!-- profile dropdown + notif + sign out injected by JS -->
+    </div>
+  </header>
+  <div class="content-area">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-body text-center">
+          <div class="avatar" style="width:80px;height:80px;font-size:1.75rem;margin:0 auto 1rem;" id="profileAvatarBig">U</div>
+          <h2 id="profileName" style="font-family:var(--font-display);">User</h2>
+          <p id="profileBranch" class="text-muted mb-2">—</p>
+          <span id="profileRoleBadge" class="role-badge role-student">student</span>
+          <div class="mt-4 flex justify-between text-center">
+            <div><div class="font-bold" id="profileGpa">8.7</div><div class="text-muted" style="font-size:0.8rem;">CGPA</div></div>
+            <div><div class="font-bold" id="profileCredits">92</div><div class="text-muted" style="font-size:0.8rem;">Credits</div></div>
+          </div>
+          <div class="mt-4">
+            <div class="text-muted mb-1" style="font-size:0.85rem;">Progress toward goals</div>
+            <div class="progress-bar"><div class="progress-fill" id="gpaProgress" style="width:87%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Account Settings</h2></div>
+        <div class="card-body">
+          <form id="profileForm">
+            <div class="form-group">
+              <label class="form-label">Display Name</label>
+              <input class="form-input" id="settingsName" value="">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-input" type="email" id="settingsEmail" value="user@college.edu">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Current Role</label>
+              <input class="form-input" id="settingsRole" readonly value="">
+            </div>
+            <button type="button" class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+            <button type="button" class="btn btn-secondary mt-2" id="switchRoleBtn">Switch Role</button>
+            <button type="button" class="btn btn-secondary mt-2" id="signOutBtn" style="color:var(--danger);">Sign Out</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal"><button class="modal-close" id="modalClose">×</button><div class="modal-body" id="modalBody"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const name = localStorage.getItem('cf_name') || 'User';
+  const role = localStorage.getItem('cf_role') || 'student';
+  document.getElementById('profileName').textContent = name;
+  document.getElementById('profileAvatarBig').textContent = name[0].toUpperCase();
+  document.getElementById('settingsName').value = name;
+  document.getElementById('settingsRole').value = role.charAt(0).toUpperCase() + role.slice(1);
+  document.getElementById('profileRoleBadge').textContent = role;
+  document.getElementById('profileRoleBadge').className = 'role-badge role-' + role;
+
+  if (role === 'faculty') {
+    document.getElementById('profileBranch').textContent = 'Faculty · Computer Science';
+    document.getElementById('profileGpa').textContent = '—';
+    document.getElementById('profileCredits').textContent = '4 Classes';
+  } else if (role === 'admin') {
+    document.getElementById('profileBranch').textContent = 'System Administrator';
+    document.getElementById('profileGpa').textContent = '—';
+    document.getElementById('profileCredits').textContent = 'Full Access';
+  }
+
+  document.getElementById('saveProfileBtn').addEventListener('click', function() {
+    const newName = document.getElementById('settingsName').value.trim();
+    if (newName) {
+      localStorage.setItem('cf_name', newName);
+      CampusFlow.showToast('Profile saved!', 'success');
+      setTimeout(() => location.reload(), 800);
+    }
+  });
+  document.getElementById('switchRoleBtn').addEventListener('click', function() {
+    location.href = 'login.html';
+  });
+  document.getElementById('signOutBtn').addEventListener('click', function() {
+    CampusFlow.logout();
+  });
+});
+</script>
+</body>
+</html>

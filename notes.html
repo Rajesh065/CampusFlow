@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CampusFlow AI - All-in-one student platform for academics, placements, events & campus life.">
+<title>Notes Hub | CampusFlow AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="index.html" class="logo"><span class="logo-icon">🎓</span><span>CampusFlow <span class="ai-badge">AI</span></span></a>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav">
+                <a href="index.html" class="nav-link ">Home</a>
+                <a href="dashboard.html" class="nav-link ">Dashboard</a>
+                <a href="timetable.html" class="nav-link ">Timetable</a>
+                <a href="notes.html" class="nav-link active">Notes Hub</a>
+                <a href="placements.html" class="nav-link ">Placements</a>
+                <a href="events.html" class="nav-link ">Events</a>
+                <a href="groups.html" class="nav-link ">Study Groups</a>
+                <a href="market.html" class="nav-link ">Marketplace</a>
+                <a href="community.html" class="nav-link ">Community</a>
+                <a href="profile.html" class="nav-link ">Profile</a>
+</nav>
+  <div class="sidebar-footer">
+    <div class="user-mini">
+      <div class="avatar" id="sideAvatar">P</div>
+      <div class="user-info"><span class="user-name" id="sideName">Priya Sharma</span><span class="user-level">3rd Year · CSE</span></div>
+    </div>
+  </div>
+</aside>
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      <h1 class="page-title">Notes & Resources</h1>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box"><input type="search" id="globalSearch" placeholder="Search notes, jobs, events..." aria-label="Search"></div>
+      <button class="btn btn-icon" id="notifBtn" aria-label="Notifications">🔔</button>
+      <button class="btn btn-primary" id="quickCta">+ Add Deadline</button>
+    </div>
+  </header>
+  <div class="content-area">
+
+<p class="mb-4 text-muted">Peer-shared notes, summaries and cheat sheets. Download and rate.</p>
+<div class="product-grid" id="notesGrid"></div>
+
+  </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col"><h4>CampusFlow AI</h4><p>Your complete campus companion for academics, placements, events, and student life.</p></div>
+      <div class="footer-col"><h4>Academics</h4><a href="dashboard.html">Dashboard</a><a href="timetable.html">Timetable</a><a href="notes.html">Notes Hub</a><a href="groups.html">Study Groups</a></div>
+      <div class="footer-col"><h4>Campus</h4><a href="placements.html">Placements</a><a href="events.html">Events</a><a href="market.html">Marketplace</a><a href="community.html">Community</a></div>
+      <div class="footer-col"><h4>Stay Updated</h4><p>Campus news & opportunities.</p>
+        <form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your college email" required><button type="submit" class="btn btn-primary btn-sm">Subscribe</button></form>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 CampusFlow AI · Built for students</span><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+  </footer>
+</main>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" id="modal"><button class="modal-close" id="modalClose">×</button><div class="modal-body" id="modalBody"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty Dashboard | CampusFlow AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="faculty-dashboard.html" class="logo"><span class="logo-icon">🎓</span><span>CampusFlow <span class="ai-badge">AI</span></span></a>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav" id="sidebarNav">
+    <!-- filled by JS based on role -->
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-mini">
+      <div class="avatar" id="sideAvatar">F</div>
+      <div class="user-info"><span class="user-name" id="sideName">Faculty</span><span class="user-level"><span class="role-badge role-faculty">Faculty</span></span></div>
+    </div>
+  </div>
+</aside>
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      <h1 class="page-title">Faculty Dashboard</h1>
+    </div>
+    <div class="topbar-right">
+      <!-- notif + profile dropdown + sign out injected by app.js -->
+    </div>
+  </header>
+  <div class="content-area">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">My Classes</div><div class="stat-value">4</div><div class="stat-change">CSE 3rd Year</div></div>
+      <div class="stat-card success"><div class="stat-label">Avg Attendance</div><div class="stat-value">87%</div><div class="stat-change up">Across sections</div></div>
+      <div class="stat-card warning"><div class="stat-label">Pending Grades</div><div class="stat-value">18</div><div class="stat-change">Assignments to evaluate</div></div>
+      <div class="stat-card info"><div class="stat-label">Announcements</div><div class="stat-value">3</div><div class="stat-change">This week</div></div>
+    </div>
+
+    <div class="grid-2 mb-6">
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Mark Attendance</h2></div>
+        <div class="card-body">
+          <div class="form-group">
+            <label class="form-label">Select Class</label>
+            <select class="form-select" id="attClass">
+              <option>Data Structures - CSE 3A</option>
+              <option>DBMS - CSE 3B</option>
+              <option>Machine Learning - CSE 3A</option>
+              <option>Operating Systems - CSE 3B</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" class="form-input" id="attDate">
+          </div>
+          <div class="table-wrapper mb-3">
+            <table>
+              <thead><tr><th>Roll</th><th>Name</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>CS301</td><td>Aarav Patel</td><td><select class="form-select" style="padding:0.25rem;"><option>Present</option><option>Absent</option><option>Late</option></select></td></tr>
+                <tr><td>CS302</td><td>Diya Sharma</td><td><select class="form-select" style="padding:0.25rem;"><option>Present</option><option>Absent</option><option>Late</option></select></td></tr>
+                <tr><td>CS303</td><td>Rohan Mehta</td><td><select class="form-select" style="padding:0.25rem;"><option>Present</option><option>Absent</option><option>Late</option></select></td></tr>
+                <tr><td>CS304</td><td>Ananya Gupta</td><td><select class="form-select" style="padding:0.25rem;"><option selected>Absent</option><option>Present</option><option>Late</option></select></td></tr>
+                <tr><td>CS305</td><td>Kabir Singh</td><td><select class="form-select" style="padding:0.25rem;"><option>Present</option><option>Absent</option><option>Late</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="btn btn-primary" id="saveAttBtn">Save Attendance</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Post Announcement</h2></div>
+        <div class="card-body">
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <input class="form-input" id="annTitle" placeholder="e.g. Mid-term schedule update">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target</label>
+            <select class="form-select" id="annTarget">
+              <option>All my classes</option>
+              <option>CSE 3A only</option>
+              <option>CSE 3B only</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" id="annMsg" placeholder="Write announcement..."></textarea>
+          </div>
+          <button class="btn btn-primary" id="postAnnBtn">Post Announcement</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Grade Entry</h2></div>
+      <div class="card-body">
+        <div class="flex flex-wrap gap-3 mb-4">
+          <select class="form-select" style="max-width:220px;"><option>Data Structures - Assignment 2</option><option>DBMS - Project Phase 1</option><option>ML - Lab Quiz 3</option></select>
+          <button class="btn btn-secondary btn-sm">Load Submissions</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Roll</th><th>Student</th><th>Submitted</th><th>Marks (out of 20)</th><th>Feedback</th></tr></thead>
+            <tbody>
+              <tr><td>CS301</td><td>Aarav Patel</td><td>Yes</td><td><input class="form-input" style="padding:0.3rem;width:80px;" value="18"></td><td><input class="form-input" style="padding:0.3rem;" placeholder="Optional"></td></tr>
+              <tr><td>CS302</td><td>Diya Sharma</td><td>Yes</td><td><input class="form-input" style="padding:0.3rem;width:80px;" value="16"></td><td><input class="form-input" style="padding:0.3rem;" placeholder="Optional"></td></tr>
+              <tr><td>CS303</td><td>Rohan Mehta</td><td>Yes</td><td><input class="form-input" style="padding:0.3rem;width:80px;" value="14"></td><td><input class="form-input" style="padding:0.3rem;" placeholder="Optional"></td></tr>
+              <tr><td>CS304</td><td>Ananya Gupta</td><td>No</td><td><input class="form-input" style="padding:0.3rem;width:80px;" disabled></td><td>—</td></tr>
+              <tr><td>CS305</td><td>Kabir Singh</td><td>Yes</td><td><input class="form-input" style="padding:0.3rem;width:80px;" value="19"></td><td><input class="form-input" style="padding:0.3rem;" placeholder="Optional"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn btn-primary mt-3" id="saveGradesBtn">Save Grades</button>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal"><button class="modal-close" id="modalClose">×</button><div class="modal-body" id="modalBody"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Faculty specific handlers
+  const dateInp = document.getElementById('attDate');
+  if(dateInp) dateInp.valueAsDate = new Date();
+  document.getElementById('saveAttBtn')?.addEventListener('click', () => CampusFlow.showToast('Attendance saved successfully!','success'));
+  document.getElementById('postAnnBtn')?.addEventListener('click', () => {
+    const t = document.getElementById('annTitle')?.value;
+    if(t) CampusFlow.showToast('Announcement posted: '+t,'success');
+    else CampusFlow.showToast('Please enter a title','warning');
+  });
+  document.getElementById('saveGradesBtn')?.addEventListener('click', () => CampusFlow.showToast('Grades saved!','success'));
+});
+</script>
+</body>
+</html>

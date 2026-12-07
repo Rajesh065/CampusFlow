@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CampusFlow AI - All-in-one student platform for academics, placements, events & campus life.">
+<title>Home | CampusFlow AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+<script>
+// Early role check - prefer login first time
+if(!localStorage.getItem('cf_role')){
+  // stay on index which now acts as landing, but we will add a CTA
+}
+</script>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="index.html" class="logo"><span class="logo-icon">🎓</span><span>CampusFlow <span class="ai-badge">AI</span></span></a>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="dashboard.html" class="nav-link ">Dashboard</a>
+                <a href="timetable.html" class="nav-link ">Timetable</a>
+                <a href="notes.html" class="nav-link ">Notes Hub</a>
+                <a href="placements.html" class="nav-link ">Placements</a>
+                <a href="events.html" class="nav-link ">Events</a>
+                <a href="groups.html" class="nav-link ">Study Groups</a>
+                <a href="market.html" class="nav-link ">Marketplace</a>
+                <a href="community.html" class="nav-link ">Community</a>
+                <a href="profile.html" class="nav-link ">Profile</a>
+</nav>
+  <div class="sidebar-footer">
+    <div class="user-mini">
+      <div class="avatar" id="sideAvatar">P</div>
+      <div class="user-info"><span class="user-name" id="sideName">Priya Sharma</span><span class="user-level">3rd Year · CSE</span></div>
+    </div>
+  </div>
+</aside>
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      <h1 class="page-title">Home</h1>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box"><input type="search" id="globalSearch" placeholder="Search notes, jobs, events..." aria-label="Search"></div>
+      <button class="btn btn-icon" id="notifBtn" aria-label="Notifications">🔔</button>
+      <button class="btn btn-primary" id="quickCta">+ Add Deadline</button>
+    </div>
+  </header>
+  <div class="content-area">
+
+<section class="hero">
+  <h1>Your Campus. Organized. Amplified.</h1>
+  <p>Track academics, crush placements, join events, share notes, and connect with peers — all in one intelligent student platform.</p>
+  <div class="hero-actions">
+    <a href="login.html" class="btn btn-primary btn-lg" id="heroLoginBtn">Login / Select Role</a>
+    <a href="dashboard.html" class="btn btn-outline btn-lg" id="heroDashBtn">Student Dashboard</a>
+  </div>
+  <script>
+    (function(){
+      const role = localStorage.getItem('cf_role');
+      const loginBtn = document.getElementById('heroLoginBtn');
+      const dashBtn = document.getElementById('heroDashBtn');
+      if(role){
+        if(loginBtn) loginBtn.textContent = 'Switch Role';
+        if(dashBtn){
+          if(role==='faculty') dashBtn.href='faculty-dashboard.html';
+          else if(role==='admin') dashBtn.href='admin-dashboard.html';
+          else dashBtn.href='dashboard.html';
+          dashBtn.textContent = 'Go to My Dashboard';
+        }
+      }
+    })();
+  </script>
+</section>
+<div class="stats-grid">
+  <div class="stat-card success"><div class="stat-label">Current CGPA</div><div class="stat-value">8.7</div><div class="stat-change up">↑ On track for 9.0</div></div>
+  <div class="stat-card"><div class="stat-label">Upcoming Deadlines</div><div class="stat-value">4</div><div class="stat-change">2 high priority</div></div>
+  <div class="stat-card warning"><div class="stat-label">Attendance (Avg)</div><div class="stat-value">89%</div><div class="stat-change">Above requirement</div></div>
+  <div class="stat-card info"><div class="stat-label">Active Applications</div><div class="stat-value">3</div><div class="stat-change">2 internships</div></div>
+</div>
+<div class="grid-2 mb-6">
+  <div class="card"><div class="card-header"><h2 class="card-title">Upcoming Deadlines</h2><a href="dashboard.html" class="btn btn-sm btn-secondary">View all</a></div>
+    <div class="card-body" id="deadlineList"></div>
+  </div>
+  <div class="card"><div class="card-header"><h2 class="card-title">Featured Events</h2><a href="events.html" class="btn btn-sm btn-secondary">All events</a></div>
+    <div class="card-body">
+      <div class="mb-3"><strong>TechFest 2025</strong><div class="text-muted" style="font-size:.85rem;">Dec 20 · Main Auditorium</div></div>
+      <div class="mb-3"><strong>Placement Drive - Infosys</strong><div class="text-muted" style="font-size:.85rem;">Dec 18 · Placement Cell</div></div>
+      <div><strong>Google Cloud Study Jam</strong><div class="text-muted" style="font-size:.85rem;">Dec 14 · Lab Complex</div></div>
+    </div>
+  </div>
+</div>
+<h2 class="mb-4" style="font-family:var(--font-display);">Hot on Campus Marketplace</h2>
+<div class="product-grid">
+  <article class="item-card"><div class="item-image">📚</div><div class="item-body"><div class="item-cat">Books</div><h3 class="item-name">CLRS Algorithms</h3><p class="item-desc">3rd Edition · Good condition</p><div class="item-meta"><span class="font-bold">₹450</span><a href="market.html" class="btn btn-primary btn-sm">View</a></div></div></article>
+  <article class="item-card"><div class="item-image">📝</div><div class="item-body"><div class="item-cat">Notes</div><h3 class="item-name">Complete DBMS Notes</h3><p class="item-desc">Digital · High rating</p><div class="item-meta"><span class="font-bold">₹150</span><a href="market.html" class="btn btn-primary btn-sm">View</a></div></div></article>
+  <article class="item-card"><div class="item-image">🔧</div><div class="item-body"><div class="item-cat">Gadgets</div><h3 class="item-name">Scientific Calculator</h3><p class="item-desc">FX-991 · Like New</p><div class="item-meta"><span class="font-bold">₹800</span><a href="market.html" class="btn btn-primary btn-sm">View</a></div></div></article>
+  <article class="item-card"><div class="item-image">📝</div><div class="item-body"><div class="item-cat">Notes</div><h3 class="item-name">Previous Year Papers</h3><p class="item-desc">All subjects · Digital</p><div class="item-meta"><span class="font-bold">₹200</span><a href="market.html" class="btn btn-primary btn-sm">View</a></div></div></article>
+</div>
+
+  </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col"><h4>CampusFlow AI</h4><p>Your complete campus companion for academics, placements, events, and student life.</p></div>
+      <div class="footer-col"><h4>Academics</h4><a href="dashboard.html">Dashboard</a><a href="timetable.html">Timetable</a><a href="notes.html">Notes Hub</a><a href="groups.html">Study Groups</a></div>
+      <div class="footer-col"><h4>Campus</h4><a href="placements.html">Placements</a><a href="events.html">Events</a><a href="market.html">Marketplace</a><a href="community.html">Community</a></div>
+      <div class="footer-col"><h4>Stay Updated</h4><p>Campus news & opportunities.</p>
+        <form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your college email" required><button type="submit" class="btn btn-primary btn-sm">Subscribe</button></form>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 CampusFlow AI · Built for students</span><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+  </footer>
+</main>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" id="modal"><button class="modal-close" id="modalClose">×</button><div class="modal-body" id="modalBody"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
